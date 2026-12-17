@@ -22,4 +22,13 @@ public enum MarkType {
     public String getDescription() {
         return description;
     }
+
+    public static MarkType findByValue(int value) {
+        for(MarkType markType : MarkType.values()) {
+            if(markType.value == value) {
+                return markType;
+            }
+        }
+        throw new IllegalArgumentException("MarkType cannot find with the given value:" + value);
+    }
 }
